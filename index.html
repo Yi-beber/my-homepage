@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>我的自定义新标签页</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <style>
+        body {
+            margin: 0;
+            overflow-y: auto;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: flex-start;
+            min-height: 100vh;
+            color: white;
+            text-shadow: 0 0 5px rgba(0,0,0,0.5);
+            background-image: url('1.jpg');
+            background-size: cover;
+            background-position: center;
+            background-repeat: no-repeat;
+            background-attachment: fixed;
+        }
+        .main-content-area {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            margin-top: 18vh;
+            z-index: 2;
+            position: relative;
+            padding-bottom: 20px;
+        }
+        .google-logo {
+            width: 300px;
+            height: auto;
+            margin-bottom: 20px;
+        }
+        .search-container {
+            margin-bottom: 30px;
+            display: flex;
+            align-items: center;
+        }
+        .search-input {
+            width: 500px;
+            padding: 15px 20px;
+            border-radius: 30px;
+            border: 1px solid #ddd;
+            font-size: 18px;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
+            background-color: rgba(255, 255, 255, 0.5);
+            margin-right: 10px;
+            outline: none;
+            color: #333;
+        }
+        .image-search-btn {
+            background-color: rgba(66, 133, 244, 0.7);
+            color: white;
+            border: none;
+            border-radius: 30px;
+            padding: 15px 20px;
+            font-size: 16px;
+            font-weight: bold;
+            cursor: pointer;
+            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.3);
+            transition: background-color 0.2s;
+        }
+        .image-search-btn:hover {
+            background-color: rgba(53, 122, 232, 0.9);
+        }
+        .links-container {
+            display: flex;
+            flex-wrap: wrap;
+            max-width: 1000px;
+            justify-content: center;
+            padding: 0 20px;
+            z-index: 2;
+        }
+        .shortcut {
+            background-color: rgba(255, 255, 255, 0.4);
+            border-radius: 12px;
+            padding: 12px 20px;
+            margin: 8px;
+            text-decoration: none;
+            color: white;
+            font-weight: 600;
+            font-size: 15px;
+            transition: transform 0.2s, background-color 0.2s;
+            box-shadow: 0 3px 6px rgba(0, 0, 0, 0.15);
+            display: flex;
+            align-items: center;
+        }
+        .shortcut i {
+            margin-right: 8px;
+            font-size: 16px;
+            color: white;
+        }
+        .shortcut:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 15px rgba(0, 0, 0, 0.3);
+            background-color: rgba(255, 255, 255, 0.6);
+        }
+    </style>
+</head>
+<body>
+    <div class="main-content-area">
+        <img src="https://www.google.com/images/branding/googlelogo/2x/googlelogo_color_272x92dp.png" alt="Google Logo" class="google-logo">
+        <div class="search-container">
+            <form action="https://www.google.com/search" method="get">
+                <input type="text" name="q" class="search-input" placeholder="请输入谷歌搜索内容...">
+                <button type="submit" style="display:none;"></button>
+            </form>
+            <button class="image-search-btn" onclick="window.open('https://lens.google.com/upload','_blank')">
+                谷歌一下 🖼️
+            </button>
+        </div>
+        <div class="links-container">
+            <a href="https://gemini.google.com/" class="shortcut"><i class="fa-solid fa-gem"></i> Gemini</a>
+            <a href="https://www.youtube.com/" class="shortcut"><i class="fa-brands fa-youtube"></i> YouTube</a>
+            <a href="https://www.instagram.com/" class="shortcut"><i class="fa-brands fa-instagram"></i> Instagram</a>
+            <a href="https://x.com/" class="shortcut"><i class="fa-brands fa-x-twitter"></i> X</a>
+            <a href="https://x.com/i/grok" class="shortcut"><i class="fa-solid fa-brain"></i> Grok</a>
+            <a href="https://cn.wsj.com/" class="shortcut"><i class="fa-brands fa-wsj"></i> 华尔街日报</a>
+            <a href="https://cn.investing.com/" class="shortcut"><i class="fa-brands fa-investing"></i> 英为财情</a>
+            <a href="https://www.bing.com/" class="shortcut"><i class="fa-brands fa-microsoft"></i> Bing </a>
+            <a href="https://translate.google.com/" class="shortcut"><i class="fa-solid fa-language"></i> 谷歌翻译</a>
+            <a href="https://www.google.com/maps/" class="shortcut"><i class="fa-solid fa-map-location-dot"></i> 谷歌地图</a>
+            <a href="https://mail.google.com/mail/" class="shortcut"><i class="fa-solid fa-envelope"></i> 谷歌邮箱</a>
+            <a href="https://www.jin10.com/" class="shortcut"><i class="fa-solid fa-chart-line"></i> 金十数据</a>
+            <a href="https://www.zerohedge.com/" class="shortcut"><i class="fa-solid fa-newspaper"></i> Zero Hedge</a>
+            <a href="https://www.hutusc.com/" class="shortcut"><i class="fa-solid fa-globe"></i> Auto CAD</a>
+            <a href="https://moomoo.com/en/news/earning-calendar" class="shortcut"><i class="fa-solid fa-calendar-alt"></i> MooMoo 财报日历</a>
+            <a href="https://wx.zsxq.com/group/28885851424221" class="shortcut"><i class="fa-solid fa-lightbulb"></i> 知识星球</a>
+            <a href="https://www.pinterest.com/" class="shortcut"><i class="fa-solid fa-lightbulb"></i> pinterest</a>
+            <a href="https://www.cnn.com/" class="shortcut"><i class="fa-solid fa-newspaper"></i> 美国有线电视新闻网</a>
+            <a href="https://www.cnbc.com/" class="shortcut"><i class="fa-solid fa-newspaper"></i> NBC环球新闻集团</a>
+            <a href="https://www.bloomberg.com/" class="shortcut"><i class="fa-solid fa-newspaper"></i> 彭博社</a>
+            <a href="https://www.reuters.com/" class="shortcut"><i class="fa-solid fa-newspaper"></i> 路透社</a>
+            <a href="https://www.ft.com/" class="shortcut"><i class="fa-solid fa-newspaper"></i> 英国金融时报</a>
+            <a href="https://www.bbc.com/" class="shortcut"><i class="fa-solid fa-newspaper"></i> BBC英国广播公司</a>
+            <a href="https://abcnews.go.com/" class="shortcut"><i class="fa-solid fa-newspaper"></i> 澳大利亚广播公司</a>
+            <a href="https://apnews.com/" class="shortcut"><i class="fa-solid fa-newspaper"></i> 美联社</a>
+            <a href="https://www.foxnews.com/" class="shortcut"><i class="fa-solid fa-newspaper"></i>福克斯新闻</a>
+            <a href="https://www.nytimes.com/" class="shortcut"><i class="fa-solid fa-newspaper"></i> 纽约时报</a>
+            <a href="https://www.cna.com.tw/" class="shortcut"><i class="fa-solid fa-newspaper"></i> 中央社</a>
+            <a href="https://cnnews.chosun.com/" class="shortcut"><i class="fa-solid fa-newspaper"></i> 朝鲜日报</a>
+            <a href="https://sputniknews.cn/" class="shortcut"><i class="fa-solid fa-newspaper"></i> 俄罗斯卫星通讯社</a>
+            <a href="https://www.zaobao.com/" class="shortcut"><i class="fa-solid fa-newspaper"></i> 联合早报</a>
+            <a href="https://www.rfi.fr/cn/" class="shortcut"><i class="fa-solid fa-newspaper"></i> 法国国际广播电台</a>
+            <a href="https://cn.wsj.com/" class="shortcut"><i class="fa-solid fa-newspaper"></i> 华尔街日报</a>
+            <a href="https://www.thetimes.com/" class="shortcut"><i class="fa-solid fa-newspaper"></i> 泰晤士报</a>
+            <a href="https://tass.com/" class="shortcut"><i class="fa-solid fa-newspaper"></i> 俄罗斯塔斯社</a>
+            <a href="https://cn.yna.co.kr/" class="shortcut"><i class="fa-solid fa-newspaper"></i> 韩联社</a>
+            <a href="https://www.asahi.com/" class="shortcut"><i class="fa-solid fa-newspaper"></i> 朝日新闻</a>
+            <a href="https://www.jiji.com/" class="shortcut"><i class="fa-solid fa-newspaper"></i> 时事通讯社</a>
+            <a href="https://chinese.aljazeera.net/" class="shortcut"><i class="fa-solid fa-newspaper"></i> 半岛电视台</a>
+            <a href="https://www.dw.com/zh/%E5%9C%A8%E7%BA%BF%E6%8A%A5%E5%AF%BC/s-9058" class="shortcut"><i class="fa-solid fa-newspaper"></i> 德国之声</a>
+            <a href="https://www.news.cn/" class="shortcut"><i class="fa-solid fa-newspaper"></i> 新华社</a>
+        </div>
+    </div>
+</body>
+</html>
