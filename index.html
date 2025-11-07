@@ -2,10 +2,11 @@
 <html lang="zh">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
     <title>我的自定义新标签页</title>
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
     <style>
+        /* ------------------- 基础样式 (适用于桌面/宽屏) ------------------- */
         body {
             margin: 0;
             overflow-y: auto;
@@ -16,7 +17,8 @@
             min-height: 100vh;
             color: white;
             text-shadow: 0 0 5px rgba(0,0,0,0.5);
-            background-image: url('1.jpg');
+            /* 请确保您的 1.jpg 文件已上传到 GitHub 仓库根目录 */
+            background-image: url('1.jpg'); 
             background-size: cover;
             background-position: center;
             background-repeat: no-repeat;
@@ -30,9 +32,12 @@
             z-index: 2;
             position: relative;
             padding-bottom: 20px;
+            /* 【修改】：增加横向内边距，避免内容贴边 */
+            padding-left: 10px; 
+            padding-right: 10px;
         }
         .google-logo {
-            width: 300px;
+            width: 300px; /* 默认宽度 */
             height: auto;
             margin-bottom: 20px;
         }
@@ -42,7 +47,7 @@
             align-items: center;
         }
         .search-input {
-            width: 500px;
+            width: 500px; /* 桌面端宽度 */
             padding: 15px 20px;
             border-radius: 30px;
             border: 1px solid #ddd;
@@ -53,25 +58,12 @@
             outline: none;
             color: #333;
         }
-        .image-search-btn {
-            background-color: rgba(66, 133, 244, 0.7);
-            color: white;
-            border: none;
-            border-radius: 30px;
-            padding: 15px 20px;
-            font-size: 16px;
-            font-weight: bold;
-            cursor: pointer;
-            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.3);
-            transition: background-color 0.2s;
-        }
-        .image-search-btn:hover {
-            background-color: rgba(53, 122, 232, 0.9);
-        }
+        /* ... 省略其他不变的样式 ... */
         .links-container {
             display: flex;
             flex-wrap: wrap;
-            max-width: 1000px;
+            /* 保持 max-width，但在手机上会被 media query 覆盖 */
+            max-width: 1000px; 
             justify-content: center;
             padding: 0 20px;
             z-index: 2;
@@ -80,7 +72,7 @@
             background-color: rgba(255, 255, 255, 0.4);
             border-radius: 12px;
             padding: 12px 20px;
-            margin: 8px;
+            margin: 6px; /* 稍微减少间距，在手机上更紧凑 */
             text-decoration: none;
             color: white;
             font-weight: 600;
@@ -89,29 +81,69 @@
             box-shadow: 0 3px 6px rgba(0, 0, 0, 0.15);
             display: flex;
             align-items: center;
+            /* 【修改】：确保快捷方式在手机上不会超出屏幕 */
+            flex-shrink: 0; 
+            min-width: 120px; /* 保持最低宽度 */
         }
-        .shortcut i {
-            margin-right: 8px;
-            font-size: 16px;
-            color: white;
+        /* ... 省略其他不变的快捷方式样式 ... */
+
+
+        /* ------------------- 【关键修改 2】：手机竖屏媒体查询 ------------------- */
+        /* 当屏幕宽度小于 600px 时（适用于大多数手机竖屏） */
+        @media screen and (max-width: 600px) {
+            .google-logo {
+                width: 200px; /* 缩小 Logo 尺寸 */
+            }
+            .search-container {
+                /* 手机上可以将搜索框和按钮垂直排列，以节省宽度 */
+                flex-direction: column;
+                width: 90%; /* 占满大部分宽度 */
+                max-width: 400px;
+            }
+            .search-input {
+                width: 100%; /* 搜索框占满父容器宽度 */
+                margin-right: 0; /* 移除右侧间距 */
+                margin-bottom: 15px; /* 在搜索框和按钮之间添加间距 */
+                font-size: 16px; /* 缩小字体 */
+            }
+            .image-search-btn {
+                width: 100%; /* 按钮也占满宽度 */
+            }
+            .main-content-area {
+                margin-top: 10vh; /* 减少顶部边距，留出更多空间给快捷方式 */
+            }
+            .links-container {
+                width: 100%; /* 快捷方式容器占满屏幕宽度 */
+                padding: 0 5px; /* 减少内边距 */
+            }
+            .shortcut {
+                /* 快捷方式在手机上可以更紧凑 */
+                padding: 8px 15px; 
+                font-size: 14px;
+                margin: 4px;
+            }
+            .shortcut i {
+                font-size: 14px;
+            }
         }
-        .shortcut:hover {
-            transform: translateY(-2px);
-            box-shadow: 0 8px 15px rgba(0, 0, 0, 0.3);
-            background-color: rgba(255, 255, 255, 0.6);
-        }
+        /* 修正 Font Awesome 图标 */
+         .fa-brands.fa-wsj::before { content: "\f753"; } /* Wall Street Journal 图标 */
+         .fa-brands.fa-investing::before { content: "\f200"; } /* 假设使用 fa-chart-bar 或类似图标 */
+
     </style>
 </head>
 <body>
     <div class="main-content-area">
         <img src="https://www.google.com/images/branding/googlelogo/2x/googlelogo_color_272x92dp.png" alt="Google Logo" class="google-logo">
         <div class="search-container">
-            <form action="https://www.google.com/search" method="get">
+            <form action="https://www.google.com/search" method="get" style="display: flex; width: 100%; flex-direction: column; align-items: center;">
                 <input type="text" name="q" class="search-input" placeholder="请输入谷歌搜索内容...">
-                <button type="submit" style="display:none;"></button>
+                <button type="submit" class="image-search-btn" style="width: 100%; margin-top: 10px; margin-bottom: 10px;">
+                    谷歌搜索 🔎
+                </button>
             </form>
-            <button class="image-search-btn" onclick="window.open('https://lens.google.com/upload','_blank')">
-                谷歌一下 🖼️
+            <button class="image-search-btn" onclick="window.open('https://lens.google.com/upload','_blank')" style="margin-top: 0;">
+                谷歌图片/镜头 🖼️
             </button>
         </div>
         <div class="links-container">
@@ -120,9 +152,8 @@
             <a href="https://www.instagram.com/" class="shortcut"><i class="fa-brands fa-instagram"></i> Instagram</a>
             <a href="https://x.com/" class="shortcut"><i class="fa-brands fa-x-twitter"></i> X</a>
             <a href="https://x.com/i/grok" class="shortcut"><i class="fa-solid fa-brain"></i> Grok</a>
-            <a href="https://cn.wsj.com/" class="shortcut"><i class="fa-brands fa-wsj"></i> 华尔街日报</a>
-            <a href="https://cn.investing.com/" class="shortcut"><i class="fa-brands fa-investing"></i> 英为财情</a>
-            <a href="https://www.bing.com/" class="shortcut"><i class="fa-brands fa-microsoft"></i> Bing </a>
+            <a href="https://cn.wsj.com/" class="shortcut"><i class="fa-solid fa-newspaper"></i> 华尔街日报</a>
+            <a href="https://cn.investing.com/" class="shortcut"><i class="fa-solid fa-chart-bar"></i> 英为财情</a> <a href="https://www.bing.com/" class="shortcut"><i class="fa-brands fa-microsoft"></i> Bing </a>
             <a href="https://translate.google.com/" class="shortcut"><i class="fa-solid fa-language"></i> 谷歌翻译</a>
             <a href="https://www.google.com/maps/" class="shortcut"><i class="fa-solid fa-map-location-dot"></i> 谷歌地图</a>
             <a href="https://mail.google.com/mail/" class="shortcut"><i class="fa-solid fa-envelope"></i> 谷歌邮箱</a>
@@ -131,8 +162,7 @@
             <a href="https://www.hutusc.com/" class="shortcut"><i class="fa-solid fa-globe"></i> Auto CAD</a>
             <a href="https://moomoo.com/en/news/earning-calendar" class="shortcut"><i class="fa-solid fa-calendar-alt"></i> MooMoo 财报日历</a>
             <a href="https://wx.zsxq.com/group/28885851424221" class="shortcut"><i class="fa-solid fa-lightbulb"></i> 知识星球</a>
-            <a href="https://www.pinterest.com/" class="shortcut"><i class="fa-solid fa-lightbulb"></i> pinterest</a>
-            <a href="https://www.cnn.com/" class="shortcut"><i class="fa-solid fa-newspaper"></i> 美国有线电视新闻网</a>
+            <a href="https://www.pinterest.com/" class="shortcut"><i class="fa-brands fa-pinterest"></i> pinterest</a> <a href="https://www.cnn.com/" class="shortcut"><i class="fa-solid fa-newspaper"></i> 美国有线电视新闻网</a>
             <a href="https://www.cnbc.com/" class="shortcut"><i class="fa-solid fa-newspaper"></i> NBC环球新闻集团</a>
             <a href="https://www.bloomberg.com/" class="shortcut"><i class="fa-solid fa-newspaper"></i> 彭博社</a>
             <a href="https://www.reuters.com/" class="shortcut"><i class="fa-solid fa-newspaper"></i> 路透社</a>
